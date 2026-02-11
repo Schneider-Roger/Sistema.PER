@@ -1,0 +1,222 @@
+/* =========================================================
+   Reset básico
+========================================================= */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* =========================================================
+   Variáveis de tema
+========================================================= */
+:root {
+  --bg-primary: #0a0e27;
+  --bg-secondary: #141937;
+  --accent-cyan: #00ffcc;
+  --accent-pink: #ff006e;
+  --accent-yellow: #ffbe0b;
+  --text-primary: #ffffff;
+  --text-secondary: #8892b0;
+  --border-color: rgba(0, 255, 204, 0.2);
+  --shadow-glow: 0 0 20px rgba(0, 255, 204, 0.3);
+}
+
+/* =========================================================
+   Base do documento
+========================================================= */
+body {
+  font-family: 'Space Mono', monospace;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(0, 255, 204, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255, 0, 110, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 20%, rgba(255, 190, 11, 0.05) 0%, transparent 50%);
+  animation: float 20s ease-in-out infinite;
+  z-index: 0;
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(50px, 50px) rotate(5deg); }
+}
+
+/* =========================================================
+   Card do login
+========================================================= */
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-color);
+  border-radius: 20px;
+  padding: 50px 40px;
+  box-shadow: var(--shadow-glow);
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-card::before {
+  content: '';
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  background: linear-gradient(45deg, var(--accent-cyan), var(--accent-pink), var(--accent-yellow), var(--accent-cyan));
+  background-size: 400% 400%;
+  border-radius: 20px;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  animation: gradient 4s ease infinite;
+}
+
+.login-card:hover::before { opacity: 0.3; }
+
+@keyframes gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* =========================================================
+   Cabeçalho
+========================================================= */
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.login-header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink), var(--accent-yellow));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.login-header p {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   Formulário
+========================================================= */
+.form-group { margin-bottom: 20px; }
+
+label {
+  display: block;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent-cyan);
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 14px 18px;
+  background: rgba(10, 14, 39, 0.6);
+  border: 2px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 4px rgba(0, 255, 204, 0.1);
+  background: rgba(10, 14, 39, 0.9);
+}
+
+input::placeholder { color: var(--text-secondary); opacity: 0.6; }
+
+/* =========================================================
+   Ações
+========================================================= */
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.actions a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+}
+
+.actions a:hover { text-decoration: underline; }
+
+.btn-submit {
+  width: 100%;
+  padding: 16px;
+  margin-top: 26px;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-pink));
+  border: none;
+  border-radius: 12px;
+  color: var(--bg-primary);
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 20px rgba(0, 255, 204, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0, 255, 204, 0.5); }
+.btn-submit:active { transform: translateY(0); }
+
+/* =========================================================
+   Feedback
+========================================================= */
+.feedback {
+  margin-top: 16px;
+  font-size: 0.85rem;
+  color: var(--accent-yellow);
+  text-align: center;
+}
+
+/* =========================================================
+   Responsividade
+========================================================= */
+@media (max-width: 480px) {
+  .login-card { padding: 40px 24px; }
+  .login-header h1 { font-size: 2rem; }
+}
